@@ -1,0 +1,550 @@
+/*==================================================
+RAYOUS CREATIVITY
+Version Design 2026
+==================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+
+}
+
+/* ===== Harmonisation mobile : boutons Boutique (Rechercher, "Tout voir", catégories) ===== */
+@media (max-width: 767.98px) {
+	/* Recherche : rendre identique au style PC (.btn-pink) même si sur certaines pages la classe est .btn-dark */
+	.search-bar-shop .btn,
+	.search-box-container .btn {
+		background-color: #d63384 !important;
+		color: #ffffff !important;
+		border: none !important;
+		border-radius: 50px !important;
+		padding: 0.45rem 1.1rem !important;
+		box-shadow: 0 5px 15px rgba(214,51,132,0.18) !important;
+		font-weight: 600 !important;
+	}
+	.search-bar-shop .btn:hover,
+	.search-box-container .btn:hover {
+		background-color: #b8226b !important;
+		transform: translateY(-1px) !important;
+	}
+
+	/* "Tout voir" et boutons de catégories : même design que PC
+	   - inactive : fond blanc, bord 1px, coins arrondis
+	   - active / hover : fond rose #d63384, texte blanc, bord rose
+	   - conservent les icônes (emoji ou <i>) */
+	.categories-scroll-container .category-filter-btn,
+	.categories-scroll-container .category-badge-pill,
+	.category-filter-btn,
+	.category-badge-pill {
+		background: #ffffff !important;
+		color: #212529 !important;
+		border: 1px solid #e2ded8 !important;
+		border-radius: 50px !important;
+		padding: 0.4rem 0.9rem !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		gap: 0.5rem !important;
+		text-decoration: none !important;
+		font-weight: 600 !important;
+	}
+	.categories-scroll-container .category-filter-btn i,
+	.categories-scroll-container .category-badge-pill i,
+	.category-filter-btn i,
+	.category-badge-pill i {
+		color: #6c757d !important;
+	}
+
+	.categories-scroll-container .category-filter-btn.active,
+	.categories-scroll-container .category-badge-pill.active,
+	.category-filter-btn.active,
+	.category-badge-pill.active,
+	.categories-scroll-container .category-filter-btn:hover,
+	.categories-scroll-container .category-badge-pill:hover,
+	.category-filter-btn:hover,
+	.category-badge-pill:hover {
+		background: #d63384 !important;
+		color: #ffffff !important;
+		border-color: #d63384 !important;
+	}
+
+	.categories-scroll-container .category-filter-btn.active i,
+	.categories-scroll-container .category-badge-pill.active i,
+	.category-filter-btn.active i,
+	.category-badge-pill.active i,
+	.categories-scroll-container .category-filter-btn:hover i,
+	.categories-scroll-container .category-badge-pill:hover i,
+	.category-filter-btn:hover i,
+	.category-badge-pill:hover i {
+		color: #ffffff !important;
+	}
+
+	/* Ensure floating "Les plus Ventes" button is untouched */
+}
+
+/* ===== Mobile header touch-target improvements (only for small screens) ===== */
+@media (max-width: 767.98px) {
+	/* Strong (maximum comfort) spacing between header icons and action buttons */
+	.d-lg-none .d-flex.align-items-center {
+		gap: 1rem !important;
+	}
+
+	/* Larger, easier-to-tap nav links / icon buttons in mobile header (fort) */
+	.d-lg-none .nav-link {
+		padding: 0.9rem 0.9rem !important; /* substantially increase tappable area */
+		min-width: 56px !important;
+		min-height: 56px !important;
+		border-radius: 10px !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	/* Increase icon sizes inside those buttons for better visibility */
+	.d-lg-none .nav-link i,
+	.d-lg-none .navbar-brand i,
+	.d-lg-none .header-icons i {
+		font-size: 1.5rem !important;
+		line-height: 1 !important;
+	}
+
+	/* Make the navbar toggler (hamburger) significantly larger and easier to press */
+	.d-lg-none .navbar-toggler {
+		padding: 0.5rem !important;
+		width: 60px !important;
+		height: 60px !important;
+		border-radius: 12px !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	/* Increase the hamburger icon visual size without changing colors or behavior */
+	.d-lg-none .navbar-toggler .navbar-toggler-icon {
+		width: 28px !important;
+		height: 28px !important;
+		background-size: 28px 28px !important;
+	}
+
+	/* Make cart badge bigger and better positioned for touch */
+	.d-lg-none .cart-count {
+		font-size: 0.65rem !important;
+		width: 22px !important;
+		height: 22px !important;
+		top: -6px !important;
+		right: -6px !important;
+	}
+}
+
+
+
+
+
+/**********************
+HEADER
+**********************/
+
+.site-header{
+
+background:#fff;
+
+box-shadow:0 5px 20px rgba(0,0,0,.03);
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+}
+
+.logo{
+
+font-weight:800;
+
+font-size:24px;
+
+color:var(--primary)!important;
+
+letter-spacing:.5px;
+
+}
+
+.nav-link{
+
+font-weight:500;
+
+color:#444!important;
+
+margin:0 8px;
+
+}
+
+.nav-link:hover{
+
+color:var(--primary)!important;
+
+}
+
+.header-icons{
+
+display:flex;
+
+align-items:center;
+
+gap:22px;
+
+font-size:20px;
+
+}
+
+.header-icons a{
+
+color:#333;
+
+position:relative;
+
+}
+
+.header-icons a:hover{
+
+color:var(--primary);
+
+}
+
+.cart-count{
+
+position:absolute;
+
+top:-8px;
+
+right:-10px;
+
+background:var(--primary);
+
+color:#fff;
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:10px;
+
+font-weight:700;
+
+}
+
+
+
+
+
+/**********************
+BUTTONS
+**********************/
+
+.btn-primary{
+
+background:var(--primary);
+
+border:none;
+
+border-radius:50px;
+
+padding:13px 28px;
+
+font-weight:600;
+
+}
+
+.btn-primary:hover{
+
+background:var(--primary-hover);
+
+}
+
+.btn-outline-primary{
+
+border:2px solid var(--primary);
+
+color:var(--primary);
+
+border-radius:50px;
+
+}
+
+.btn-outline-primary:hover{
+
+background:var(--primary);
+
+color:#fff;
+
+}
+
+
+
+
+
+/**********************
+SECTION
+**********************/
+
+section{
+
+padding:70px 0;
+
+}
+
+.section-title{
+
+font-size:34px;
+
+font-weight:700;
+
+margin-bottom:15px;
+
+}
+
+.section-subtitle{
+
+color:#777;
+
+margin-bottom:35px;
+
+}
+
+
+
+
+
+
+/**********************
+HERO
+**********************/
+
+.hero{
+
+padding:80px 0;
+
+}
+
+.hero-card{
+
+background:linear-gradient(135deg,#fff,#f6efe8);
+
+border-radius:30px;
+
+padding:70px;
+
+box-shadow:var(--shadow);
+
+}
+
+.hero-badge{
+
+display:inline-block;
+
+background:#ffe4ef;
+
+color:var(--primary);
+
+padding:8px 16px;
+
+border-radius:50px;
+
+font-size:13px;
+
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+.hero h1{
+
+font-size:58px;
+
+font-weight:800;
+
+line-height:1.1;
+
+margin-bottom:25px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+color:#666;
+
+margin-bottom:35px;
+
+}
+
+.hero img{
+
+border-radius:30px;
+
+}
+
+
+
+
+
+
+/**********************
+PRODUCT CARD
+**********************/
+
+.product-card{
+
+background:#fff;
+
+border-radius:22px;
+
+overflow:hidden;
+
+box-shadow:var(--shadow);
+
+transition:.35s;
+
+height:100%;
+
+}
+
+.product-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.product-image{
+
+overflow:hidden;
+
+}
+
+.product-image img{
+
+transition:.5s;
+
+width:100%;
+
+}
+
+.product-card:hover img{
+
+transform:scale(1.08);
+
+}
+
+.product-body{
+
+padding:18px;
+
+}
+
+.product-title{
+
+font-weight:600;
+
+font-size:17px;
+
+margin-bottom:8px;
+
+}
+
+.product-price{
+
+font-size:20px;
+
+
+
+/* ===== Mobile header touch-target improvements (only for small screens) ===== */
+@media (max-width: 767.98px) {
+	/* Strong (maximum comfort) spacing between header icons and action buttons */
+	.d-lg-none .d-flex.align-items-center { 
+		gap: 1rem !important;
+	}
+
+	/* Larger, easier-to-tap nav links / icon buttons in mobile header (fort) */
+	.d-lg-none .nav-link {
+		padding: 0.9rem 0.9rem !important; /* substantially increase tappable area */
+		min-width: 56px !important;
+		min-height: 56px !important;
+		border-radius: 10px !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	/* Increase icon sizes inside those buttons for better visibility */
+	.d-lg-none .nav-link i,
+	.d-lg-none .navbar-brand i,
+	.d-lg-none .header-icons i {
+		font-size: 1.5rem !important;
+		line-height: 1 !important;
+	}
+
+	/* Make the navbar toggler (hamburger) significantly larger and easier to press */
+	.d-lg-none .navbar-toggler {
+		padding: 0.5rem !important;
+		width: 60px !important;
+		height: 60px !important;
+		border-radius: 12px !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	/* Increase the hamburger icon visual size without changing colors or behavior */
+	.d-lg-none .navbar-toggler .navbar-toggler-icon {
+		width: 28px !important;
+		height: 28px !important;
+		background-size: 28px 28px !important;
+	}
+
+	/* Make cart badge bigger and better positioned for touch */
+	.d-lg-none .cart-count {
+		font-size: 0.65rem !important;
+		width: 22px !important;
+		height: 22px !important;
+		top: -6px !important;
+		right: -6px !important;
+	}
+}
+
+font-weight:700;
+
+color:var(--primary);
+
+}
+
+.badge-new{
+
+position:absolute;
+
+top:15px;
+
+left:15px;
+
+background:var(--primary);
+
+padding:6px 14px;
+
+border-radius:30px;
+
+font-size:12px;
+
+color:#fff;
+
+font-weight:600;
+
+}
